@@ -1,18 +1,26 @@
-import os
-from pathlib import Path
+"""Write the one-line recipe entry for the make.fun bounty.
 
-ENTRY = (
-    "500g potato gnocchi, 60g butter, 12 sage leaves: sear gnocchi unboiled, "
-    "undisturbed 3 min, crisp sage as butter turns nut-brown, spoon over—bistro-gold."
+The dish uses exactly three ingredients: chicken thighs, honey, and lemon.
+Its expensive-tasting trick is rendering the skin from a cold pan for a
+shattering crust, then finishing with a reduced honey-lemon glaze.
+"""
+
+import os
+
+
+RECIPE = (
+    "Chicken thighs skin-down in a cold pan, undisturbed 8 minutes till "
+    "shatter-crisp; flip, brush with honey-lemon reduced to a sticky "
+    "amber bistro gloss."
 )
 
 
 def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / "entry.txt"
-    target.write_text(ENTRY, encoding="utf-8")
-    os.chmod(target, 0o644)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    entry_path = os.path.join(output_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8") as entry_file:
+        entry_file.write(RECIPE)
 
 
 if __name__ == "__main__":

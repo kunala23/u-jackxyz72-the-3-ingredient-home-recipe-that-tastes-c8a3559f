@@ -1,1 +1,4 @@
-Ikuti semua yang gratis. Tidak usah peduli rewardnya
+Build one fresh entry for the make.fun bounty "The 3-Ingredient Home Recipe
+That Tastes Expensive": a program that writes one line of at most 160
+characters naming three ingredients and the trick that makes the dish taste
+like fine dining. Build only; do not bundle or submit.
